@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class EmployeeController {
 
-    private final Employees employees = new Employees();
+    private final Employees employees =
+        EmployeeManager.initializeEmployees();
 
     @GetMapping("/employees")
     public List<Employee> getEmployees() {
